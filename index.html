@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rodolfo Henrique Mobile Mechanic</title>
+<meta name="claude:search" content="One-page website for a mobile car mechanic who comes to the customer at home or at work. It lists services such as diagnostics, brakes, clutch and servicing, with a big button to message him on WhatsApp. Black, red and white design with an animated van illustration and an English/Portuguese language switch. A small business landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;800;900&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0b0d;--bg2:#141417;--ink:#f4f4f5;--mute:#a1a1aa;--red:#e3121b;--red2:#ff2d36;--wa:#25d366}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3,.cond{font-family:"Saira Condensed",Impact,sans-serif;font-weight:900;line-height:1.02;margin:0;text-transform:uppercase}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(11,11,13,.86);backdrop-filter:blur(10px);border-bottom:1px solid #222}
+nav .wrap{display:flex;align-items:center;gap:14px;height:66px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo b{font:900 22px/0.9 "Saira Condensed",sans-serif;text-transform:uppercase}
+.logo b span{color:var(--red2);display:block}
+.mark{width:44px;height:44px;flex:none}
+.sp{flex:1}
+.lang{display:flex;border:1px solid #333;border-radius:99px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--mute);font:600 14px Inter,sans-serif;padding:0 12px;height:36px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--red);color:#fff}
+.navwa{display:none}
+@media(min-width:700px){.navwa{display:inline-flex}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;justify-content:center;min-height:52px;padding:0 24px;border-radius:12px;font:800 20px "Saira Condensed",sans-serif;text-transform:uppercase;letter-spacing:.02em;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.wa{background:var(--wa);color:#04210f;box-shadow:0 8px 28px -8px rgba(37,211,102,.6)}
+.ghost{border:2px solid #fff3;color:#fff}
+.btn svg{width:24px;height:24px;flex:none}
+.sm{min-height:40px;font-size:16px;padding:0 14px;border-radius:10px}
+
+/* hero */
+.hero{position:relative;background:radial-gradient(1200px 500px at 80% 20%,#2a0608 0,transparent 60%),var(--bg);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:auto -10% -40% auto;width:70%;height:120%;background:repeating-linear-gradient(115deg,transparent 0 60px,rgba(227,18,27,.07) 60px 64px);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;padding-top:40px;padding-bottom:28px;position:relative}
+@media(min-width:900px){.hero .wrap{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center;padding-top:64px;padding-bottom:48px}}
+.tag{display:inline-block;background:var(--red);color:#fff;font:800 22px "Saira Condensed",sans-serif;text-transform:uppercase;padding:4px 14px;transform:skew(-10deg) rotate(-2deg);margin-bottom:18px}
+.tag span{display:inline-block;transform:skew(10deg)}
+h1{font-size:clamp(46px,8vw,92px);font-style:italic;letter-spacing:-.01em}
+h1 em{color:var(--red2);font-style:italic;display:block}
+.sub{font-size:18px;color:#d4d4d8;max-width:34em;margin:18px 0 22px}
+.where{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 26px;padding:0;list-style:none;font:800 20px "Saira Condensed",sans-serif;text-transform:uppercase}
+.where li{display:flex;align-items:center;gap:6px}
+.where svg{width:20px;height:20px;color:var(--red2)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.phone{margin-top:14px;color:var(--mute);font-size:15px}
+.phone a{color:#fff;font-weight:600}
+
+/* van scene */
+.scene{position:relative;width:100%;aspect-ratio:640/320}
+.scene svg{width:100%;height:100%;display:block}
+.road-dash{animation:dash .6s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-80}}
+.wheel{animation:spin .5s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bob{animation:bob 1.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-2px)}}
+.speed line{animation:zip 1s linear infinite;stroke-dasharray:60 400}
+.speed line:nth-child(2){animation-delay:-.3s}.speed line:nth-child(3){animation-delay:-.6s}.speed line:nth-child(4){animation-delay:-.8s}
+@keyframes zip{from{stroke-dashoffset:0}to{stroke-dashoffset:-460}}
+
+/* ticker */
+.ticker{background:var(--red);overflow:hidden;white-space:nowrap;transform:skewY(-1.5deg);margin:10px 0 0}
+.ticker div{display:inline-block;padding:12px 0;font:800 22px "Saira Condensed",sans-serif;text-transform:uppercase;animation:tick 30s linear infinite}
+.ticker span{margin:0 18px}
+.ticker i{font-style:normal;opacity:.6}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding:72px 0}
+h2{font-size:clamp(36px,5.5vw,56px);font-style:italic;margin-bottom:10px}
+h2 span{color:var(--red2)}
+.lead{color:var(--mute);font-size:17px;max-width:40em;margin:0 0 32px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:12px}@media(min-width:700px){.grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}}
+.card{background:var(--bg2);border:1.5px solid #2a2a2e;border-radius:16px;padding:16px 14px;transition:border-color .2s,transform .2s;position:relative;overflow:hidden}
+.card:hover{border-color:var(--red);transform:translateY(-3px)}
+.card svg{width:40px;height:40px;color:#fff;margin-bottom:8px}
+.card:hover svg{color:var(--red2)}
+.card h3{font-size:22px}
+.card p{margin:4px 0 0;color:var(--mute);font-size:15px}
+
+.why{background:var(--bg2);border-block:1px solid #222}
+.why .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.pt{display:flex;gap:14px;align-items:flex-start}
+.pt .ic{flex:none;width:52px;height:52px;border-radius:50%;border:2px solid var(--red);display:grid;place-items:center}
+.pt svg{width:26px;height:26px}
+.pt h3{font-size:22px}
+.pt p{margin:2px 0 0;color:var(--mute);font-size:15px}
+
+/* how */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;counter-reset:s}
+.step{position:relative;padding:22px 20px 22px 76px;background:linear-gradient(135deg,#1b1b1f,#121214);border-radius:16px;border:1px solid #26262a}
+.step::before{counter-increment:s;content:counter(s);position:absolute;left:18px;top:16px;font:900 54px/1 "Saira Condensed",sans-serif;font-style:italic;color:var(--red)}
+.step h3{font-size:24px}
+.step p{margin:4px 0 0;color:var(--mute);font-size:15px}
+
+/* final cta */
+.cta{background:var(--red);position:relative;overflow:hidden;text-align:center}
+.cta::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 40px,rgba(0,0,0,.08) 40px 80px)}
+.cta .wrap{position:relative}
+.cta h2{font-size:clamp(40px,7vw,76px);color:#fff}
+.cta p{font-size:18px;margin:6px 0 26px}
+.big{font:900 clamp(44px,9vw,96px)/1 "Saira Condensed",sans-serif;font-style:italic;color:#fff;text-decoration:none;display:block;margin:0 0 24px;letter-spacing:.01em}
+.cta .wa{background:#fff;color:#0b0b0d;font-size:24px;min-height:62px;padding:0 32px}
+.cta .wa svg{color:var(--wa)}
+.flags{display:flex;justify-content:center;gap:10px;margin-top:22px;font-weight:600}
+
+footer{padding:28px 0 100px;color:var(--mute);font-size:14px;text-align:center}
+
+/* floating whatsapp */
+.float{position:fixed;right:18px;bottom:18px;z-index:30;width:62px;height:62px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.float svg{width:34px;height:34px;color:#fff}
+.float::after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid var(--wa);animation:ping 2s ease-out infinite}
+@keyframes ping{to{transform:scale(1.6);opacity:0}}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 32 32"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7a10.7 10.7 0 0 1-5.5-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-1-2.2-1s-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.4 3.4 14.6 14.6 0 0 0 5.6 4.9c2 .9 2.9 1 3.9.8a3.3 3.3 0 0 0 2.2-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Rodolfo Henrique">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#0b0b0d" stroke="#e3121b" stroke-width="4"/><text x="32" y="43" text-anchor="middle" font-family="Saira Condensed, Impact, sans-serif" font-weight="900" font-style="italic" font-size="30" fill="#fff">R<tspan fill="#e3121b">H</tspan></text></svg>
+      <b>Rodolfo<span>Henrique</span></b>
+    </a>
+    <div class="sp"></div>
+    <div class="lang" role="group" aria-label="Language">
+      <button id="l-en" aria-pressed="true">EN</button>
+      <button id="l-pt" aria-pressed="false">PT</button>
+    </div>
+    <a class="btn wa sm navwa walink" href="https://wa.me/447955855957" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="tag"><span data-i="tag">Mobile mechanic</span></div>
+      <h1><span data-i="h1a">We come</span><em data-i="h1b">to you.</em></h1>
+      <p class="sub" data-i="sub">Car and van repairs done where your vehicle is parked. Diagnostics, servicing, brakes, clutch and more — no garage queue, no lift needed.</p>
+      <ul class="where">
+        <li><svg><use href="#i-check"/></svg><span data-i="w1">At home</span></li>
+        <li><svg><use href="#i-check"/></svg><span data-i="w2">At work</span></li>
+        <li><svg><use href="#i-check"/></svg><span data-i="w3">Anywhere</span></li>
+      </ul>
+      <div class="ctas">
+        <a class="btn wa walink" href="https://wa.me/447955855957" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span data-i="cta">Message on WhatsApp</span></a>
+        <a class="btn ghost" href="#services" data-i="see">See services</a>
+      </div>
+      <p class="phone"><span data-i="orcall">Or call</span> <a href="tel:+447955855957">07955 855957</a></p>
+    </div>
+
+    <div class="scene" aria-hidden="true">
+      <svg viewBox="0 80 640 320">
+        <defs>
+          <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2b30"/><stop offset=".55" stop-color="#16161a"/><stop offset="1" stop-color="#0a0a0c"/></linearGradient>
+          <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b6170"/><stop offset="1" stop-color="#1b1d24"/></linearGradient>
+          <radialGradient id="beam" cx="0" cy=".5" r="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+        </defs>
+        <!-- road -->
+        <path d="M0 318 H640 V400 H0Z" fill="#141417"/>
+        <line x1="0" y1="318" x2="640" y2="318" stroke="#2a2a2e" stroke-width="3"/>
+        <line class="road-dash" x1="0" y1="362" x2="640" y2="362" stroke="#e3121b" stroke-width="6" stroke-dasharray="44 36"/>
+        <!-- speed lines -->
+        <g class="speed" stroke="#e3121b" stroke-width="5" stroke-linecap="round" opacity=".85">
+          <line x1="200" y1="150" x2="-260" y2="150"/>
+          <line x1="190" y1="200" x2="-270" y2="200"/>
+          <line x1="210" y1="250" x2="-250" y2="250"/>
+          <line x1="180" y1="290" x2="-280" y2="290"/>
+        </g>
+        <!-- headlight beam -->
+        <path d="M585 238 L640 200 L640 300 Z" fill="url(#beam)"/>
+        <g class="bob">
+          <!-- shadow -->
+          <ellipse cx="380" cy="320" rx="220" ry="10" fill="#000" opacity=".6"/>
+          <!-- van body -->
+          <path d="M150 300 V118 Q150 92 176 92 H458 Q478 92 492 108 L560 186 Q590 196 592 226 V286 Q592 300 578 300 Z" fill="url(#body)" stroke="#3a3a40" stroke-width="2"/>
+          <!-- windscreen + side window -->
+          <path d="M470 112 L540 188 H470 Z" fill="url(#glass)"/>
+          <path d="M406 112 H456 V188 H406 Z" fill="url(#glass)"/>
+          <!-- red swoosh -->
+          <path d="M150 250 Q330 205 592 238 V258 Q330 228 150 276Z" fill="#e3121b"/>
+          <!-- door line -->
+          <line x1="400" y1="104" x2="400" y2="296" stroke="#000" stroke-opacity=".5" stroke-width="2"/>
+          <line x1="462" y1="196" x2="462" y2="296" stroke="#000" stroke-opacity=".5" stroke-width="2"/>
+          <!-- logo on side -->
+          <circle cx="210" cy="162" r="40" fill="#0b0b0d" stroke="#e3121b" stroke-width="5"/>
+          <text x="210" y="176" text-anchor="middle" font-family="Saira Condensed, Impact, sans-serif" font-weight="900" font-style="italic" font-size="40" fill="#fff">R<tspan fill="#e3121b">H</tspan></text>
+          <text x="262" y="150" font-family="Saira Condensed, Impact, sans-serif" font-weight="900" font-style="italic" font-size="34" fill="#fff">RODOLFO</text>
+          <text x="262" y="184" font-family="Saira Condensed, Impact, sans-serif" font-weight="900" font-style="italic" font-size="34" fill="#e3121b">HENRIQUE</text>
+          <text x="262" y="210" font-family="Saira Condensed, Impact, sans-serif" font-weight="800" font-size="17" fill="#d4d4d8" letter-spacing="1">MOBILE MECHANIC</text>
+          <!-- lights -->
+          <path d="M572 214 Q588 216 590 232 L572 232 Z" fill="#fff"/>
+          <rect x="150" y="200" width="8" height="34" rx="2" fill="#ff2d36"/>
+          <!-- mirror -->
+          <rect x="530" y="168" width="10" height="20" rx="3" fill="#0a0a0c"/>
+          <!-- wheels -->
+          <g transform="translate(240 300)"><circle r="40" fill="#0a0a0c"/><g class="wheel"><circle r="22" fill="#3a3a40"/><path d="M0-22V22M-22 0H22M-15.5-15.5L15.5 15.5M-15.5 15.5L15.5-15.5" stroke="#0b0b0d" stroke-width="4"/><circle r="7" fill="#e3121b"/></g></g>
+          <g transform="translate(500 300)"><circle r="40" fill="#0a0a0c"/><g class="wheel"><circle r="22" fill="#3a3a40"/><path d="M0-22V22M-22 0H22M-15.5-15.5L15.5 15.5M-15.5 15.5L15.5-15.5" stroke="#0b0b0d" stroke-width="4"/><circle r="7" fill="#e3121b"/></g></g>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <div class="ticker" aria-hidden="true"><div id="tick"></div></div>
+</header>
+
+<section id="services">
+  <div class="wrap">
+    <h2 data-i="svh">What I <span>fix</span></h2>
+    <p class="lead" data-i="svl">All makes and models. Cars, vans and commercial vehicles.</p>
+    <div class="grid" id="svc"></div>
+  </div>
+</section>
+
+<section class="why">
+  <div class="wrap">
+    <h2 data-i="whyh">Why <span>Rodolfo</span></h2>
+    <p class="lead" data-i="whyl">Garage-quality work without leaving your driveway.</p>
+    <div class="grid" id="why"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 data-i="howh">How it <span>works</span></h2>
+    <p class="lead" data-i="howl">Three steps, one message.</p>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2 data-i="ctah">Car trouble?</h2>
+    <p data-i="ctap">Send a message now — call or WhatsApp.</p>
+    <a class="big" href="tel:+447955855957">07955 855957</a>
+    <a class="btn wa walink" href="https://wa.me/447955855957" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span data-i="cta2">Chat on WhatsApp</span></a>
+    <div class="flags"><span>🇬🇧 English</span><span>·</span><span>🇧🇷 Português</span></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© <span id="yr"></span> Rodolfo Henrique · <span data-i="foot">Mechanic automotive · Mobile mechanic</span></div>
+</footer>
+
+<a class="float walink" href="https://wa.me/447955855957" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
+
+<script>
+{
+const P='447955855957';
+const ic={
+diag:'<path d="M8 14h4l2-3h10l3 3h3v4h3v8h-3v4h-4l-3 3H12l-4-4H5v-6h3z" /><path d="M5 20H2M20 8v3M17 8h6"/>',
+serv:'<path d="M12 8a6 6 0 0 0 8 8l14 14 4-4-14-14a6 6 0 0 0-8-8l4 4-4 4z"/><path d="M36 8l-12 12M30 8h8v8"/>',
+brake:'<circle cx="24" cy="24" r="15"/><circle cx="24" cy="24" r="5"/><path d="M24 9v4M24 35v4M9 24h4M35 24h4"/><path d="M32 6a20 20 0 0 1 10 14"/>',
+susp:'<path d="M24 4v8M24 36v8M16 12h16M16 36h16"/><path d="M18 15l12 3-12 3 12 3-12 3 12 3-12 3"/>',
+clutch:'<circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="11"/><circle cx="24" cy="24" r="4"/>',
+belt:'<circle cx="12" cy="32" r="6"/><circle cx="36" cy="14" r="6"/><path d="M8 27L31 9M16 37l24-18"/>',
+turbo:'<circle cx="22" cy="26" r="14"/><circle cx="22" cy="26" r="4"/><path d="M22 12v-4h14v10h-4M22 22c4-6 10-6 10-6M18 28c-4 6-10 6-10 6"/>',
+ac:'<path d="M24 4v40M7 14l34 20M7 34l34-20M18 8l6 6 6-6M18 40l6-6 6 6"/>',
+batt:'<rect x="6" y="14" width="36" height="26" rx="2"/><path d="M12 14v-4h6v4M30 14v-4h6v4M13 27h8M17 23v8M27 27h8"/>',
+dpf:'<rect x="12" y="12" width="24" height="24" rx="4"/><path d="M4 24h8M36 24h8"/><path d="M18 19h.1M24 19h.1M30 19h.1M18 24h.1M24 24h.1M30 24h.1M18 29h.1M24 29h.1M30 29h.1" stroke-width="4"/>',
+egr:'<path d="M6 20h18l6 6h10l4-6M6 20v10h28l6-4"/><path d="M14 20v-6h8v6M42 30c0 3-2 6-2 6"/>',
+ecu:'<rect x="12" y="12" width="24" height="24" rx="3"/><path d="M18 6v6M24 6v6M30 6v6M18 36v6M24 36v6M30 36v6M6 18h6M6 30h6M36 18h6M36 30h6M19 19l10 10M29 19L19 29"/>',
+oil:'<path d="M6 20h18l6 6h10l4-6M6 20v10h28l6-4"/><path d="M14 20v-6h8v6"/><path d="M42 32q-3 5 0 7q3-2 0-7"/>',
+van:'<path d="M4 34V14q0-2 2-2h24l8 8 6 4v10z"/><path d="M28 14v8h10"/><circle cx="13" cy="35" r="4"/><circle cx="35" cy="35" r="4"/>',
+shield:'<path d="M24 4l16 6v12c0 10-7 18-16 22C15 40 8 32 8 22V10z"/><path d="M17 24l5 5 9-10"/>',
+gauge:'<path d="M6 34a18 18 0 1 1 36 0"/><path d="M24 34l8-12"/>',
+coin:'<ellipse cx="24" cy="12" rx="14" ry="5"/><path d="M10 12v8c0 3 6 5 14 5s14-2 14-5v-8M10 20v8c0 3 6 5 14 5s14-2 14-5v-8M10 28v8c0 3 6 5 14 5s14-2 14-5v-8"/>',
+gear:'<circle cx="24" cy="24" r="6"/><path d="M24 4v6M24 38v6M4 24h6M38 24h6M10 10l4 4M34 34l4 4M10 38l4-4M34 14l4-4"/><circle cx="24" cy="24" r="14"/>',
+cal:'<rect x="6" y="10" width="36" height="32" rx="3"/><path d="M6 18h36M16 6v8M32 6v8M14 26h4M22 26h4M30 26h4M14 33h4M22 33h4"/>'
+};
+const svg=k=>`<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[k]}</svg>`;
+
+const T={
+en:{tag:'Mobile mechanic',h1a:'We come',h1b:'to you.',sub:'Car and van repairs done where your vehicle is parked. Diagnostics, servicing, brakes, clutch and more — no garage queue, no tow truck.',w1:'At home',w2:'At work',w3:'Anywhere',cta:'Message on WhatsApp',see:'See services',orcall:'Or call',svh:'What I <span>fix</span>',svl:'All makes and models. Cars, vans and commercial vehicles.',whyh:'Why <span>Rodolfo</span>',whyl:'Garage-quality work without leaving your driveway.',howh:'How it <span>works</span>',howl:'Three steps, one message.',ctah:'Car trouble?',ctap:'Get in touch now — call or WhatsApp.',cta2:'Chat on WhatsApp',foot:'Mechanic automotive · Mobile mechanic',
+msg:'Hi Rodolfo! I found your website and I need a mechanic.',
+svc:[['diag','Diagnostics','All makes & models'],['serv','Servicing','Oil & filters'],['brake','Brakes','Pads & discs'],['susp','Suspension','Shocks, arms, ball joints'],['clutch','Clutch','Clutch kits, flywheel'],['belt','Timing belt','Belt & chain'],['turbo','Turbo','Diagnosis & repair'],['ac','A/C repair','Re-gas & service'],['batt','Battery','Test & replace'],['dpf','DPF cleaning','& regeneration'],['egr','EGR','& emissions'],['ecu','ECU remap','& coding'],['oil','Oil & filters','Full service'],['van','Van repairs','Cars, vans & commercial']],
+why:[['shield','Experienced mechanic','Years of hands-on work on every kind of vehicle.'],['gauge','Fast & reliable','Quick replies and jobs done right first time.'],['coin','Competitive prices','No garage overheads — fair, clear quotes.'],['gear','All makes & models','Petrol, diesel, cars and vans.'],['cal','Weekends available','Booked around your schedule.']],
+steps:[['Send a message','Tell me the car and the problem on WhatsApp — a photo or video helps.'],['Get a quote','I reply with a price and a time that suits you.'],['I come to you','The repair is done at your home, work or wherever the car is.']],
+tick:['We come to you','Diagnostics','Brakes','Clutch','Servicing','Timing belt','Turbo','A/C','DPF','ECU remap','Weekends available']},
+pt:{tag:'Mecânico móvel',h1a:'Vamos',h1b:'até você.',sub:'Conserto de carros e vans onde o seu veículo estiver. Diagnóstico, revisão, freios, embreagem e muito mais — sem fila de oficina, sem guincho.',w1:'Em casa',w2:'No trabalho',w3:'Onde for',cta:'Chamar no WhatsApp',see:'Ver serviços',orcall:'Ou ligue',svh:'O que eu <span>conserto</span>',svl:'Todas as marcas e modelos. Carros, vans e veículos comerciais.',whyh:'Por que o <span>Rodolfo</span>',whyl:'Serviço de oficina sem sair da sua porta.',howh:'Como <span>funciona</span>',howl:'Três passos, uma mensagem.',ctah:'Problema no carro?',ctap:'Fale agora — ligação ou WhatsApp.',cta2:'Conversar no WhatsApp',foot:'Mecânica automotiva · Mecânico móvel',
+msg:'Olá Rodolfo! Vi seu site e preciso de um mecânico.',
+svc:[['diag','Diagnóstico','Todas as marcas e modelos'],['serv','Revisão','Óleo e filtros'],['brake','Freios','Pastilhas e discos'],['susp','Suspensão','Amortecedores, bandejas, pivôs'],['clutch','Embreagem','Kit de embreagem, volante'],['belt','Correia dentada','Correia e corrente'],['turbo','Turbo','Diagnóstico e reparo'],['ac','Ar-condicionado','Recarga e manutenção'],['batt','Bateria','Teste e troca'],['dpf','Limpeza de DPF','e regeneração'],['egr','EGR','e emissões'],['ecu','Remap de ECU','e codificação'],['oil','Óleo e filtros','Revisão completa'],['van','Vans','Carros, vans e comerciais']],
+why:[['shield','Mecânico experiente','Anos de experiência com todo tipo de veículo.'],['gauge','Rápido e confiável','Resposta rápida e serviço bem feito.'],['coin','Preço justo','Sem custo de oficina — orçamento claro.'],['gear','Todas as marcas','Gasolina, diesel, carros e vans.'],['cal','Fins de semana','Atendimento no seu horário.']],
+steps:[['Mande uma mensagem','Conte no WhatsApp qual é o carro e o problema — foto ou vídeo ajuda.'],['Receba o orçamento','Eu respondo com o preço e um horário que funcione pra você.'],['Eu vou até você','O conserto é feito na sua casa, no trabalho ou onde o carro estiver.']],
+tick:['Vamos até você','Diagnóstico','Freios','Embreagem','Revisão','Correia dentada','Turbo','Ar-condicionado','DPF','Remap de ECU','Fins de semana']}
+};
+
+const $=id=>document.getElementById(id);
+function render(l){
+  const t=T[l];
+  document.documentElement.lang=l==='pt'?'pt-BR':'en';
+  document.querySelectorAll('[data-i]').forEach(e=>{e.innerHTML=t[e.dataset.i]});
+  $('svc').innerHTML=t.svc.map(([k,a,b])=>`<div class="card reveal">${svg(k)}<h3>${a}</h3><p>${b}</p></div>`).join('');
+  $('why').innerHTML=t.why.map(([k,a,b])=>`<div class="pt reveal"><div class="ic">${svg(k)}</div><div><h3>${a}</h3><p>${b}</p></div></div>`).join('');
+  $('steps').innerHTML=t.steps.map(([a,b])=>`<div class="step reveal"><h3>${a}</h3><p>${b}</p></div>`).join('');
+  const tk=t.tick.map(x=>`<span>${x}</span><i>✦</i>`).join('');
+  $('tick').innerHTML=tk+tk;
+  const href=`https://wa.me/${P}?text=${encodeURIComponent(t.msg)}`;
+  document.querySelectorAll('.walink').forEach(a=>a.href=href);
+  $('l-en').setAttribute('aria-pressed',l==='en');
+  $('l-pt').setAttribute('aria-pressed',l==='pt');
+  try{localStorage.setItem('rh-lang',l)}catch(e){}
+  observe();
+}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+function observe(){document.querySelectorAll('.reveal:not(.in)').forEach(el=>io.observe(el))}
+
+$('l-en').addEventListener('click',()=>render('en'));
+$('l-pt').addEventListener('click',()=>render('pt'));
+$('yr').textContent=new Date().getFullYear();
+
+let start='en';
+try{start=localStorage.getItem('rh-lang')||((navigator.language||'').startsWith('pt')?'pt':'en')}catch(e){}
+render(start);
+}
+</script>
+</body>
+</html>
